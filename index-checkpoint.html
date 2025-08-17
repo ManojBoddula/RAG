@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RAG</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      background-color: #f0c1c1;
+    }
+    h1 {
+      color: #333;
+    }
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    textarea, input {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      margin-top: 10px;
+      margin-bottom: 20px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #007BFF;
+      color: white;
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    #output {
+      background-color: #eee;
+      padding: 15px;
+      border-radius: 6px;
+      min-height: 50px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>RAG</h1>
+    <label for="userInput">Enter your prompt:</label>
+    <textarea id="userInput" rows="4"></textarea>
+    <button onclick="sendPrompt()">Get Answer</button>
+    <h3>Answer:</h3>
+    <div id="output">Waiting for response...</div>
+  </div>
+
+  <script>
+    async function sendPrompt() {
+      const prompt = document.getElementById("userInput").value;
+      const outputDiv = document.getElementById("output");
+      outputDiv.innerText = "Loading...";
+
+      try {
+        const response = await fetch("http://localhost:5000/query", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ prompt })
+        });
+        const data = await response.json();
+        outputDiv.innerText = data.answer;
+      } catch (err) {
+        outputDiv.innerText = "Error fetching response.";
+        console.error(err);
+      }
+    }
+  </script>
+</body>
+</html>
